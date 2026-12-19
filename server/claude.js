@@ -143,8 +143,10 @@ async function askClaudeCode(system, schema, content) {
     throw new Error(`Claude Code gave an answer that is not JSON: ${raw.slice(0, 120)}`);
   }
   if (res.is_error || !res.structured_output) throw new Error(`Claude Code: ${String(res.result ?? res.subtype ?? 'no answer').slice(0, 160)}`);
-  // Claude Code also makes a small side call on another model, so name the one that wrote the most.
-  const model = Object.entries(res.modelUsage ?? {}).sort((a, b) => (b[1].outputTokens ?? 0) - (a[1].outputTokens ?? 0))[0]?.[0] ?? MODEL;
+  // Claude Code also makes a small side call on a smaller model. The answer comes from the model asked for,
+  // so name that one when it took part; otherwise the one that wrote the most.
+  const used = res.modelUsage ?? {};
+  const model = used[MODEL] ? MODEL : Object.entries(used).sort((a, b) => (b[1].outputTokens ?? 0) - (a[1].outputTokens ?? 0))[0]?.[0] ?? MODEL;
   return { ...schema.parse(res.structured_output), _engine: `${model} via Claude Code` };
 }
 

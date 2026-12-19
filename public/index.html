@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>KwaraGuard</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/archivo/wdth.css">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/vendor/cluster/MarkerCluster.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+
+<aside class="side" aria-label="KwaraGuard">
+  <a class="brand" href="#report"><img src="/icon.svg" alt="" width="36" height="36"><span>KwaraGuard<small>Kwara State incident desk</small></span></a>
+  <nav class="nav" aria-label="Pages">
+    <p class="nav-group">Residents</p>
+    <a href="#report" data-nav="report"><span class="nav-ic" data-ic="report"></span><span class="nav-label">Report</span></a>
+    <a href="#track" data-nav="track"><span class="nav-ic" data-ic="track"></span><span class="nav-label">Track</span><span id="nav-track-badge" class="badge" hidden></span></a>
+    <p class="nav-group">Police</p>
+    <a href="#overview" data-nav="overview"><span class="nav-ic" data-ic="overview"></span><span class="nav-label">Overview</span></a>
+    <a href="#board" data-nav="board"><span class="nav-ic" data-ic="board"></span><span class="nav-label">Case board</span><span id="nav-board-badge" class="badge" hidden></span></a>
+    <a href="#map" data-nav="map"><span class="nav-ic" data-ic="map"></span><span class="nav-label">Map</span></a>
+  </nav>
+  <div class="side-foot">
+    <p id="engine" class="engine"></p>
+    <p class="side-note"><strong>Prototype, fictional sample data.</strong> Not connected to the police. In danger? Call 112.</p>
+    <button type="button" id="reset" class="side-btn">Reset demo</button>
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- Resident: report -->
+  <section class="page page-report" data-page="report" hidden>
+    <div class="report-scroll" id="report-scroll">
+      <div class="report-hero">
+        <div class="hero-top">
+          <h1 id="report-title"></h1>
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="yo">Yorùbá</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <p id="report-lead" class="lead"></p>
+        <p class="chips-row"><span class="chip-soft" id="privacy"></span><span class="chip-soft red" id="danger"></span></p>
+
+        <div class="capture">
+          <div class="orb-wrap">
+            <span id="orb-bars" class="orb-bars" aria-hidden="true"></span>
+            <button type="button" id="orb" class="orb" data-state="idle">
+              <svg class="orb-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+              <svg class="orb-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </button>
+          </div>
+          <p class="orb-hint"><span id="orb-hint" role="status"></span> <span id="orb-time" class="orb-time" hidden>0:00</span></p>
+          <button type="button" id="orb-cancel" class="link-btn" hidden></button>
+          <p class="or"><span id="or"></span></p>
+          <form id="composer" class="composer">
+            <label class="sr" for="message">Report text</label>
+            <textarea id="message" rows="2" maxlength="4000"></textarea>
+            <button type="submit" id="send-text" class="btn go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5 16-3.5-6.5z"/></svg><span></span></button>
+          </form>
+          <div id="samples" class="samples"></div>
+        </div>
+      </div>
+
+      <ol id="how" class="how"></ol>
+      <div id="feed" class="feed" aria-live="polite"></div>
+    </div>
+
+    <aside id="pipeline" class="pipeline" aria-label="AI pipeline">
+      <header class="pipe-head">
+        <div><h2>AI pipeline</h2><p id="pipe-state" class="pipe-state" role="status"></p></div>
+        <span id="pipe-engine" class="pipe-engine"></span>
+      </header>
+      <ol id="steps" class="steps"></ol>
+      <p class="pipe-foot">Five AI calls, each fed by the one before. If the place or the event is unclear, it asks the resident one question, never more.</p>
+    </aside>
+  </section>
+
+  <!-- Resident: track -->
+  <section class="page page-track" data-page="track" hidden>
+    <div class="track-wrap">
+      <header class="page-head">
+        <div><h1 id="track-title"></h1><p id="track-lead" class="lead"></p></div>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="yo">Yorùbá</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+      </header>
+      <form id="ref-form" class="ref-form">
+        <label for="ref" id="ref-label"></label>
+        <div class="ref-row"><input id="ref" autocomplete="off" placeholder="KG-0001" maxlength="8" spellcheck="false"><button type="submit" id="ref-go" class="btn go"></button></div>
+        <p id="ref-msg" class="ref-msg" role="status"></p>
+      </form>
+      <h2 id="mine-title" class="section-title"></h2>
+      <div id="mine" class="mine" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Police: overview -->
+  <section class="page page-overview" data-page="overview" hidden>
+    <div class="ov-wrap">
+      <header class="ov-hero">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span>Live, updates as reports arrive</p>
+          <h1 id="ov-hello"></h1>
+          <p id="ov-date" class="lead"></p>
+        </div>
+        <div class="ov-actions">
+          <a class="action-card" href="#board"><span class="nav-ic" data-ic="board"></span><span><strong>Open the case board</strong><small id="ov-board-n"></small></span></a>
+          <a class="action-card" href="#map"><span class="nav-ic" data-ic="map"></span><span><strong>See the map</strong><small>All 16 LGAs</small></span></a>
+        </div>
+      </header>
+      <div id="ov-kpis" class="kpis"></div>
+      <div id="ov-charts" class="charts"></div>
+    </div>
+  </section>
+
+  <!-- Police: case board -->
+  <section class="page page-board" data-page="board" hidden>
+    <header class="board-bar">
+      <div><h1>Case board</h1><p class="lead">Drag a card to another column to change its status. Open a card for the full case.</p></div>
+      <div class="board-tools">
+        <label class="search"><span class="sr">Search reports</span><input id="board-search" type="search" placeholder="Search by number, place or words"></label>
+        <div class="seg" id="board-time" role="group" aria-label="Time window"></div>
+        <label class="sr" for="board-lga">LGA</label>
+        <select id="board-lga" class="select"></select>
+      </div>
+      <div class="type-row" id="board-types" role="group" aria-label="Crime type"></div>
+    </header>
+    <div id="columns" class="columns"></div>
+  </section>
+
+  <!-- Police: map -->
+  <section class="page page-map" data-page="map" hidden>
+    <div id="map"></div>
+    <div class="map-lgas" id="map-lgas" role="group" aria-label="Local government area"></div>
+    <aside id="map-panel" class="map-panel" aria-label="Reports on the map">
+      <p class="count"><output id="map-count">0</output><span id="map-count-label"></span></p>
+      <div class="seg" id="map-time" role="group" aria-label="Time window"></div>
+      <div class="type-row" id="map-types" role="group" aria-label="Crime type"></div>
+      <ul id="map-list" class="map-list"></ul>
+      <p id="map-empty" class="empty-note" hidden>No reports match. <button type="button" id="map-clear" class="link-btn">Show all</button></p>
+    </aside>
+  </section>
+
+</main>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="case" class="case" aria-labelledby="case-title" hidden></aside>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/vendor/cluster/leaflet.markercluster.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

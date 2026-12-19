@@ -1,0 +1,314 @@
+[
+ {
+  "area": "Tanke",
+  "lga": "Ilorin South",
+  "lat": 8.48321,
+  "lon": 4.60521
+ },
+ {
+  "area": "Afon",
+  "lga": "Asa",
+  "lat": 8.35846,
+  "lon": 4.55955
+ },
+ {
+  "area": "Idofin",
+  "lga": "Oke Ero",
+  "lat": 8.2107,
+  "lon": 5.28489
+ },
+ {
+  "area": "Fate",
+  "lga": "Ilorin East",
+  "lat": 8.50046,
+  "lon": 4.57718
+ },
+ {
+  "area": "Basin",
+  "lga": "Ilorin South",
+  "lat": 8.51079,
+  "lon": 4.59474
+ },
+ {
+  "area": "GRA",
+  "lga": "Ilorin East",
+  "lat": 8.4781,
+  "lon": 4.56741
+ },
+ {
+  "area": "Sango",
+  "lga": "Ilorin South",
+  "lat": 8.50975,
+  "lon": 4.58723
+ },
+ {
+  "area": "Kulende",
+  "lga": "Ilorin South",
+  "lat": 8.51371,
+  "lon": 4.58941
+ },
+ {
+  "area": "Oja Oba",
+  "lga": "Ilorin West",
+  "lat": 8.45455,
+  "lon": 4.5415
+ },
+ {
+  "area": "Adewole",
+  "lga": "Ilorin West",
+  "lat": 8.47869,
+  "lon": 4.5207
+ },
+ {
+  "area": "Taiwo",
+  "lga": "Ilorin West",
+  "lat": 8.48255,
+  "lon": 4.5517
+ },
+ {
+  "area": "Challenge",
+  "lga": "Ilorin South",
+  "lat": 8.49233,
+  "lon": 4.56723
+ },
+ {
+  "area": "Post Office",
+  "lga": "Ilorin East",
+  "lat": 8.49272,
+  "lon": 4.56816
+ },
+ {
+  "area": "Gaa Akanbi",
+  "lga": "Ilorin South",
+  "lat": 8.46326,
+  "lon": 4.58588
+ },
+ {
+  "area": "Pipeline",
+  "lga": "Ilorin South",
+  "lat": 8.4755,
+  "lon": 4.59611
+ },
+ {
+  "area": "Offa Garage",
+  "lga": "Ilorin South",
+  "lat": 8.45487,
+  "lon": 4.58054
+ },
+ {
+  "area": "Agbo Oba",
+  "lga": "Ilorin West",
+  "lat": 8.48051,
+  "lon": 4.53864
+ },
+ {
+  "area": "Sabo Oke",
+  "lga": "Ilorin East",
+  "lat": 8.49065,
+  "lon": 4.57131
+ },
+ {
+  "area": "Oloje",
+  "lga": "Ilorin West",
+  "lat": 8.50359,
+  "lon": 4.51538
+ },
+ {
+  "area": "Asa Dam",
+  "lga": "Ilorin West",
+  "lat": 8.46232,
+  "lon": 4.52117
+ },
+ {
+  "area": "Gambari",
+  "lga": "Ilorin East",
+  "lat": 8.48582,
+  "lon": 4.56597
+ },
+ {
+  "area": "Maraba",
+  "lga": "Ilorin East",
+  "lat": 8.49417,
+  "lon": 4.56932
+ },
+ {
+  "area": "Danialu",
+  "lga": "Ilorin South",
+  "lat": 8.46082,
+  "lon": 4.59875
+ },
+ {
+  "area": "Sawmill",
+  "lga": "Ilorin West",
+  "lat": 8.47309,
+  "lon": 4.52932
+ },
+ {
+  "area": "Unity",
+  "lga": "Ilorin West",
+  "lat": 8.48071,
+  "lon": 4.55696
+ },
+ {
+  "area": "Surulere",
+  "lga": "Ilorin West",
+  "lat": 8.48658,
+  "lon": 4.53937
+ },
+ {
+  "area": "Amilegbe",
+  "lga": "Ilorin South",
+  "lat": 8.4993,
+  "lon": 4.56161
+ },
+ {
+  "area": "Balogun Fulani",
+  "lga": "Ilorin South",
+  "lat": 8.49373,
+  "lon": 4.55693
+ },
+ {
+  "area": "Oke Oyi",
+  "lga": "Ilorin East",
+  "lat": 8.57913,
+  "lon": 4.71482
+ },
+ {
+  "area": "Offa",
+  "lga": "Offa",
+  "lat": 8.156,
+  "lon": 4.72274
+ },
+ {
+  "area": "Erin Ile",
+  "lga": "Oyun",
+  "lat": 8.10482,
+  "lon": 4.70157
+ },
+ {
+  "area": "Ilemona",
+  "lga": "Oyun",
+  "lat": 8.11667,
+  "lon": 4.66667
+ },
+ {
+  "area": "Omu Aran",
+  "lga": "Irepodun",
+  "lat": 8.13859,
+  "lon": 5.10133
+ },
+ {
+  "area": "Ajase Ipo",
+  "lga": "Irepodun",
+  "lat": 8.24166,
+  "lon": 4.81096
+ },
+ {
+  "area": "Oro",
+  "lga": "Irepodun",
+  "lat": 8.23379,
+  "lon": 4.88468
+ },
+ {
+  "area": "Share",
+  "lga": "Ifelodun",
+  "lat": 8.82264,
+  "lon": 4.97496
+ },
+ {
+  "area": "Igbaja",
+  "lga": "Ifelodun",
+  "lat": 8.38333,
+  "lon": 4.88333
+ },
+ {
+  "area": "Idofian",
+  "lga": "Ifelodun",
+  "lat": 8.38333,
+  "lon": 4.71667
+ },
+ {
+  "area": "Lafiagi",
+  "lga": "Edu",
+  "lat": 8.85375,
+  "lon": 5.41895
+ },
+ {
+  "area": "Shonga",
+  "lga": "Edu",
+  "lat": 9.01667,
+  "lon": 5.15
+ },
+ {
+  "area": "Bacita",
+  "lga": "Edu",
+  "lat": 9.06604,
+  "lon": 4.95774
+ },
+ {
+  "area": "Patigi",
+  "lga": "Patigi",
+  "lat": 8.67046,
+  "lon": 5.81727
+ },
+ {
+  "area": "Malete",
+  "lga": "Moro",
+  "lat": 8.71016,
+  "lon": 4.46649
+ },
+ {
+  "area": "Jebba",
+  "lga": "Moro",
+  "lat": 9.12049,
+  "lon": 4.82379
+ },
+ {
+  "area": "Kaiama",
+  "lga": "Kaiama",
+  "lat": 9.53602,
+  "lon": 4.11481
+ },
+ {
+  "area": "Kosubosu",
+  "lga": "Baruten",
+  "lat": 9.55073,
+  "lon": 3.22805
+ },
+ {
+  "area": "Okuta",
+  "lga": "Baruten",
+  "lat": 9.2192,
+  "lon": 3.19668
+ },
+ {
+  "area": "Ilesha Baruba",
+  "lga": "Baruten",
+  "lat": 8.91347,
+  "lon": 3.42329
+ },
+ {
+  "area": "Araromi Opin",
+  "lga": "Ekiti",
+  "lat": 8.06667,
+  "lon": 5.25
+ },
+ {
+  "area": "Osi",
+  "lga": "Ekiti",
+  "lat": 8.1,
+  "lon": 5.23333
+ },
+ {
+  "area": "Owu Isin",
+  "lga": "Isin",
+  "lat": 8.2805,
+  "lon": 5.0188
+ },
+ {
+  "area": "Oke Onigbin",
+  "lga": "Isin",
+  "lat": 8.21964,
+  "lon": 4.99833
+ }
+]

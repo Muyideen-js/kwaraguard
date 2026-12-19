@@ -1,0 +1,14 @@
+# Render free web service: a long-running Node server (Vercel cannot run this app).
+services:
+  - type: web
+    name: kwaraguard
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: KWARAGUARD_ENGINE
+        value: offline # add ANTHROPIC_API_KEY in the Render dashboard and remove this line to use Claude
